@@ -7,6 +7,9 @@
 Each question goes to the lane that fits (SQL, document search or knowledge graph),<br/>
 and a local 7B model answers from the retrieved evidence only. No external API is ever called.
 
+🏆 **Corporate Challenge Award (Liwon Ace) at the [2026 Open Source Developer Contest](https://osscontest.kr/notice/48)**<br/>
+<sub>Hosted by Korea's Ministry of Science and ICT, organised by the National IT Industry Promotion Agency</sub>
+
 [![CI](https://github.com/yeongjunyoo/onprem-mcp-data/actions/workflows/ci.yml/badge.svg)](https://github.com/yeongjunyoo/onprem-mcp-data/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-8%20tools-informational)](docs/architecture.md)

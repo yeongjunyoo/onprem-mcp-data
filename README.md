@@ -7,6 +7,9 @@
 질문 하나를 SQL, 문서 검색, 지식그래프 가운데 맞는 갈래로 보내고<br/>
 로컬 7B 모델이 조회한 근거만으로 답합니다. 외부 API는 한 번도 부르지 않습니다.
 
+🏆 **[2026 오픈소스 개발자대회](https://osscontest.kr/notice/48) 지정과제 기업과제상(리원에이스 대표상) 수상작**<br/>
+<sub>과학기술정보통신부 주최, 정보통신산업진흥원 주관</sub>
+
 [![CI](https://github.com/yeongjunyoo/onprem-mcp-data/actions/workflows/ci.yml/badge.svg)](https://github.com/yeongjunyoo/onprem-mcp-data/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-8%20tools-informational)](docs/architecture.md)
