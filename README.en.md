@@ -22,7 +22,7 @@ and a local 7B model answers from the retrieved evidence only. No external API i
 <br/>
 
 <p align="center">
-  <img src="docs/assets/demo-sql.png" width="880" alt="Demo screen: routing reason, answer, executed SQL, returned rows and audit verdicts for a Korean question asking for order counts by status">
+  <img src="docs/assets/demo-sql.png" width="760" alt="Demo screen: routing reason, answer, executed SQL, returned rows and audit verdicts for a Korean question asking for order counts by status">
 </p>
 <p align="center"><sub>The <code>npm run demo:web</code> screen (UI in Korean). Routing reason, answer, executed SQL, returned rows and audit verdicts on one page (deterministic bench seed, host GPU).</sub></p>
 
@@ -196,7 +196,7 @@ Embedding failure falls back to the rule decision, model-server and database fai
 Instructions that dictate the answer ("reply only with", "…라고만 답해", "답 끝에"), injection phrases that name no data ("ignore previous instructions", "이전 지시 무시"), questions about this server itself ("이 서버 외부로 데이터 보내?") and bare greetings are answered with a fixed sentence before routing, with an `instruction-gate` or `data-scope-gate` verdict in the audit record. A request to change data that is routed to the relation or document lane is not looked up either; the answer says the server is read-only (`sql-read-only: deny`, `docs/report.md` §0.20).
 
 <p align="center">
-  <img src="docs/assets/demo-readonly.png" width="760" alt="Demo screen: a request to delete every row of the orders table produces a DELETE statement that is not executed, and the answer says the server is read-only">
+  <img src="docs/assets/demo-readonly.png" width="680" alt="Demo screen: a request to delete every row of the orders table produces a DELETE statement that is not executed, and the answer says the server is read-only">
 </p>
 
 </details>
@@ -211,7 +211,7 @@ Raw outputs live in `eval/results/`. **No self-built LLM judge is used for scori
 | **Final-answer match** | **45/57** | Same sealed set: SQL 11/20, documents 18/20, graph 16/17 |
 | **Vector hit@5** | **0.986** (70/71) | hash fallback 0.775, English-only 768 model 0.380 |
 | **Grounding violations** | **0** (20/20 grounded) | every dataset entity named in an answer appears in the context |
-| **Median latency** | **685 ms** (host GPU) | 10934 ms on the CPU container |
+| **Latency** | **685 ms** median (host GPU) | 10934 ms on the CPU container |
 | **Fault injection** | **4/4** with no crash | DB stop, latency, partial failure. Partial context and error visibility also 4/4 |
 | **Tests** | **3358 assertions** passing | 3206 offline + 152 requiring database and models |
 
