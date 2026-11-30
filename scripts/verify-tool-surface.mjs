@@ -276,10 +276,14 @@ if (gateStart >= 0) {
   // 나열은 " — " 뒤부터다. 괄호 앞부분에 설명("아래 표의 17종 중 ...")이 올 수 있고
   // 그것까지 세면 나열 수가 부풀려진다 — 실제로 이 문장을 고치다 그렇게 됐다.
   const koClaim = readmeFull.match(/\*\*검사 (\d+)종\*\*\(([^)]+)\)/);
-  if (koClaim) koClaim[2] = koClaim[2].includes(" — ") ? koClaim[2].split(" — ").pop() : koClaim[2];
+  // 나열 머리는 " — " 나 ": " 다. 구분자는 가운뎃점이나 쉼표다(README 는 대외 글이라 가운뎃점을 쓰지 않는다).
+  if (koClaim) {
+    const head = [" — ", ": "].find((s) => koClaim[2].includes(s));
+    if (head) koClaim[2] = koClaim[2].split(head).pop();
+  }
   if (koClaim) {
     const claimed = Number(koClaim[1]);
-    const listed = koClaim[2].split("·").length;
+    const listed = koClaim[2].split(/[·,]/).length;
     if (claimed !== listed) {
       fails.push(`README 검사 수: "${claimed}종" 이라 쓰고 ${listed}개만 나열했다`);
     }
