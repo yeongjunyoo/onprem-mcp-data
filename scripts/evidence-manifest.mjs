@@ -188,8 +188,13 @@ if (existsSync(reportPath)) {
 //   증거가 낡는 것은 아니다. 매번 12줄이 뜨면 아무도 안 읽는다 —
 //   **꺼지는 것과 안 읽히는 것은 같다.**
 //
-//   그래서 절대 나이로 잰다. 83→81 을 찾게 한 것은 "7주" 라는 나이였지 "src 보다
+//   그래서 나이로 잰다. 83→81 을 찾게 한 것은 "7주" 라는 나이였지 "src 보다
 //   이전" 이라는 관계가 아니었다.
+//
+// ★ 2026-11-30: 나이의 기준 시각은 **마지막 air-server/src 변경과 지금 중 이른 쪽**이다.
+//   벽시계로만 재면 코드가 멈춘 저장소(v0.3.0 뒤 11-04 이후)가 날이 갈 뿐인데 실패해,
+//   README 의 CI 배지가 아무 변화 없이 빨개졌다. 개발 중에는 src 가 계속 바뀌어
+//   기준이 지금과 같으므로 83→81 을 잡던 동작은 그대로다.
 {
   const TS = ["generated_at", "generatedAt", "at"];
   const findTs = (v) => {
@@ -209,7 +214,15 @@ if (existsSync(reportPath)) {
   const mc = readFileSync(resolve(ROOT, "scripts/metrics-check.mjs"), "utf8");
   const canonFiles = [...new Set([...mc.matchAll(/eval\/results\/([\w.\-]+\.json)/g)].map((m) => m[1]))];
 
-  const now = Date.now();
+  let now = Date.now();
+  try {
+    const last = execFileSync("git", ["log", "-1", "--format=%cI", "--", "air-server/src"], { cwd: ROOT, encoding: "utf8" }).trim();
+    if (last && Date.parse(last) < now) now = Date.parse(last);
+  } catch {
+    // git 이 없으면 지금을 기준으로 잰다(더 엄격한 쪽).
+  }
+  console.log(`
+증거 나이 기준 시각: ${new Date(now).toISOString().slice(0, 10)} (마지막 air-server/src 변경과 지금 중 이른 쪽)`);
   const aged = [];
   for (const f of canonFiles) {
     const p = resolve(ROOT, "eval/results", f);
